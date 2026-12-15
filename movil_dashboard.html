@@ -1,0 +1,323 @@
+
+<style>
+  :root{
+    --blue:#185FA5;--blue-l:#E6F1FB;--blue-d:#0C447C;
+    --green:#1D9E75;--green-l:#E1F5EE;--green-d:#085041;
+    --red:#E24B4A;--red-l:#FCEBEB;--red-d:#A32D2D;
+    --amber:#F5A623;--amber-l:#FEF3C7;
+    --bg:#F7F9FC;--surface:#fff;--surface2:#F0F3F7;
+    --border:#DDE3EC;--text:#2C2C2A;--text2:#5F5E5A;--text3:#9B9A97;
+    --r:12px;--rs:8px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+  .wrap{display:flex;justify-content:center;padding:16px 0;gap:24px;flex-wrap:wrap;align-items:flex-start}
+  .phone{width:320px;background:#1a1a1a;border-radius:40px;padding:10px;box-shadow:0 8px 40px rgba(0,0,0,.25)}
+  .status-bar{display:flex;justify-content:space-between;padding:6px 16px 0;font-size:11px;color:rgba(255,255,255,.7)}
+  .screen{background:var(--bg);border-radius:32px;overflow:hidden;display:flex;flex-direction:column;height:600px}
+  /* Topbar móvil */
+  .topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+  .topbar-left{display:flex;flex-direction:column}
+  .topbar-title{font-size:16px;font-weight:600;color:var(--text)}
+  .topbar-sub{font-size:11px;color:var(--text3)}
+  .badge-r{background:var(--red-l);color:var(--red-d);font-size:11px;font-weight:600;padding:3px 8px;border-radius:20px;border:1px solid #F5BFBF}
+  /* Contenido scrolleable */
+  .content{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+  /* KPIs 2x2 */
+  .kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px;position:relative;overflow:hidden}
+  .kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+  .kpi-b::before{background:var(--blue)}
+  .kpi-r::before{background:var(--red)}
+  .kpi-g::before{background:var(--green)}
+  .kpi-a::before{background:var(--amber)}
+  .kpi-icon{font-size:18px;margin-bottom:6px}
+  .kpi-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.04em;font-weight:500}
+  .kpi-value{font-size:22px;font-weight:700;color:var(--text);line-height:1.1}
+  .kpi-r .kpi-value{color:var(--red)}
+  .kpi-sub{font-size:10px;color:var(--text3);margin-top:2px}
+  /* Card */
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px}
+  .card-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .card-title{font-size:12px;font-weight:600;color:var(--text)}
+  .btn-sm{font-size:11px;padding:4px 9px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text2);cursor:pointer}
+  /* Alert rows */
+  .alert-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border)}
+  .alert-row:last-child{border-bottom:none}
+  .alert-name{font-size:12px;font-weight:500;color:var(--text)}
+  .alert-stock{font-size:13px;font-weight:700;color:var(--red)}
+  .prog-bg{width:60px;height:4px;background:var(--surface2);border-radius:2px;overflow:hidden}
+  .prog-fill{height:4px;border-radius:2px}
+  /* Movimiento rows */
+  .mov-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border)}
+  .mov-row:last-child{border-bottom:none}
+  .mov-left{display:flex;flex-direction:column;gap:2px}
+  .mov-name{font-size:12px;font-weight:500;color:var(--text)}
+  .mov-meta{font-size:10px;color:var(--text3)}
+  .pill{display:inline-block;font-size:10px;padding:2px 7px;border-radius:20px;font-weight:500}
+  .pill-in{background:var(--green-l);color:var(--green-d);border:1px solid #A8DFC9}
+  .pill-out{background:var(--blue-l);color:var(--blue-d);border:1px solid #AECEF0}
+  /* Bottom Nav */
+  .bottom-nav{background:var(--surface);border-top:1px solid var(--border);padding:6px 0 10px;display:flex;align-items:center;justify-content:space-around;flex-shrink:0}
+  .nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:52px;cursor:pointer;padding:4px 0}
+  .nav-icon{font-size:20px}
+  .nav-label{font-size:10px;color:var(--text3);font-weight:400}
+  .nav-item.active .nav-label{color:var(--blue);font-weight:600}
+  .nav-item.active .nav-icon{font-size:20px}
+  /* FAB central */
+  .nav-fab{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+  .fab{width:48px;height:48px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:22px;margin-top:-16px;box-shadow:0 4px 12px rgba(29,158,117,.4)}
+  .fab-label{font-size:10px;color:var(--green);font-weight:600}
+
+  /* Pantalla movimiento */
+  .mov-screen{display:none}
+  .mov-screen.active{display:flex;flex-direction:column;height:600px}
+  .mov-back{display:flex;align-items:center;gap:6px;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--border);cursor:pointer}
+  .mov-back-icon{font-size:18px;color:var(--blue)}
+  .mov-back-title{font-size:15px;font-weight:600;color:var(--text)}
+  .mov-content{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+  .tipo-row{display:flex;gap:8px}
+  .tipo-btn{flex:1;padding:12px 8px;border-radius:var(--r);border:1.5px solid var(--border);background:var(--surface2);font-size:13px;font-weight:500;cursor:pointer;color:var(--text2);display:flex;flex-direction:column;align-items:center;gap:4px}
+  .tipo-btn .ticon{font-size:20px}
+  .tipo-btn.entrada{border-color:var(--green);background:var(--green-l);color:var(--green-d)}
+  .tipo-btn.salida{border-color:var(--blue);background:var(--blue-l);color:var(--blue-d)}
+  .field{display:flex;flex-direction:column;gap:5px}
+  .field label{font-size:12px;font-weight:500;color:var(--text2)}
+  .inp{width:100%;padding:12px 13px;font-size:14px;border-radius:var(--rs);border:1.5px solid var(--border);background:var(--surface2);color:var(--text);outline:none}
+  .inp:focus{border-color:var(--blue);background:var(--surface)}
+  .stock-chip{background:var(--green-l);border:1px solid #A8DFC9;border-radius:var(--rs);padding:10px 13px;display:flex;justify-content:space-between;align-items:center}
+  .stock-chip-label{font-size:12px;color:var(--green-d)}
+  .stock-chip-num{font-size:20px;font-weight:700;color:var(--green)}
+  .err-chip{background:var(--red-l);border:1px solid #F5BFBF;border-radius:var(--rs);padding:10px 13px;font-size:12px;color:var(--red-d);display:none}
+  .err-chip.show{display:block}
+  .auto-chip{background:var(--surface2);border-radius:var(--rs);padding:10px 13px;display:flex;justify-content:space-between}
+  .auto-item{display:flex;flex-direction:column;gap:2px}
+  .auto-label{font-size:10px;color:var(--text3)}
+  .auto-value{font-size:12px;color:var(--text2)}
+  .btn-submit-mov{width:100%;padding:14px;font-size:14px;font-weight:600;border:none;border-radius:var(--rs);color:white;cursor:pointer}
+  .btn-submit-mov.entrada{background:var(--green)}
+  .btn-submit-mov.salida{background:var(--blue)}
+</style>
+
+<div class="wrap">
+
+  <!-- ── PHONE 1: Dashboard ── -->
+  <div class="phone">
+    <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+    <div class="screen" id="screen-dash">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="topbar-title">Dashboard</div>
+          <div class="topbar-sub">27 de agosto de 2026</div>
+        </div>
+        <div class="badge-r">⚠️ 3</div>
+      </div>
+      <div class="content">
+        <!-- KPIs 2x2 -->
+        <div class="kpi-grid">
+          <div class="kpi kpi-b">
+            <div class="kpi-icon">📦</div>
+            <div class="kpi-label">Productos</div>
+            <div class="kpi-value">142</div>
+            <div class="kpi-sub">8 categorías</div>
+          </div>
+          <div class="kpi kpi-r">
+            <div class="kpi-icon">⚠️</div>
+            <div class="kpi-label">Alertas</div>
+            <div class="kpi-value">3</div>
+            <div class="kpi-sub">stock crítico</div>
+          </div>
+          <div class="kpi kpi-g">
+            <div class="kpi-icon">🔄</div>
+            <div class="kpi-label">Movimientos</div>
+            <div class="kpi-value">87</div>
+            <div class="kpi-sub">este mes</div>
+          </div>
+          <div class="kpi kpi-a">
+            <div class="kpi-icon">💰</div>
+            <div class="kpi-label">Inventario</div>
+            <div class="kpi-value">$18M</div>
+            <div class="kpi-sub">COP estimado</div>
+          </div>
+        </div>
+        <!-- Alertas -->
+        <div class="card">
+          <div class="card-hdr">
+            <span class="card-title">⚠️ Stock crítico</span>
+            <button class="btn-sm">Ver todo</button>
+          </div>
+          <div class="alert-row">
+            <div>
+              <div class="alert-name">Arroz 25kg</div>
+              <div style="font-size:10px;color:var(--text3)">mín: 10 uds</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="prog-bg"><div class="prog-fill" style="width:20%;background:var(--red)"></div></div>
+              <div class="alert-stock">2</div>
+            </div>
+          </div>
+          <div class="alert-row">
+            <div>
+              <div class="alert-name">Aceite 1L</div>
+              <div style="font-size:10px;color:var(--text3)">mín: 5 uds</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="prog-bg"><div class="prog-fill" style="width:20%;background:var(--red)"></div></div>
+              <div class="alert-stock">1</div>
+            </div>
+          </div>
+        </div>
+        <!-- Últimos movimientos -->
+        <div class="card">
+          <div class="card-hdr">
+            <span class="card-title">Últimos movimientos</span>
+            <button class="btn-sm">Historial</button>
+          </div>
+          <div class="mov-row">
+            <div class="mov-left">
+              <div class="mov-name">Harina 1kg</div>
+              <div class="mov-meta">J. Ramírez · Hoy 09:14</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <span class="pill pill-in">Entrada</span>
+              <span style="font-size:12px;font-weight:600;color:var(--text)">50</span>
+            </div>
+          </div>
+          <div class="mov-row">
+            <div class="mov-left">
+              <div class="mov-name">Azúcar 5kg</div>
+              <div class="mov-meta">M. Torres · Hoy 08:52</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <span class="pill pill-out">Salida</span>
+              <span style="font-size:12px;font-weight:600;color:var(--text)">12</span>
+            </div>
+          </div>
+          <div class="mov-row">
+            <div class="mov-left">
+              <div class="mov-name">Sal 1kg</div>
+              <div class="mov-meta">J. Ramírez · Ayer 16:40</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <span class="pill pill-in">Entrada</span>
+              <span style="font-size:12px;font-weight:600;color:var(--text)">30</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Bottom Nav -->
+      <div class="bottom-nav">
+        <div class="nav-item active">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Inicio</span>
+        </div>
+        <div class="nav-item">
+          <span class="nav-icon">📦</span>
+          <span class="nav-label">Productos</span>
+        </div>
+        <div class="nav-fab" onclick="showMov()">
+          <div class="fab">➕</div>
+          <span class="fab-label">Registrar</span>
+        </div>
+        <div class="nav-item">
+          <span class="nav-icon">📈</span>
+          <span class="nav-label">Reportes</span>
+        </div>
+        <div class="nav-item">
+          <span class="nav-icon">⋯</span>
+          <span class="nav-label">Más</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PHONE 2: Registrar movimiento ── -->
+  <div class="phone">
+    <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+    <div class="mov-screen active" id="screen-mov">
+      <div class="mov-back" onclick="goBack()">
+        <span class="mov-back-icon">←</span>
+        <span class="mov-back-title">Registrar movimiento</span>
+      </div>
+      <div class="mov-content">
+        <div class="tipo-row">
+          <button class="tipo-btn entrada" id="mbtn-in" onclick="mSetTipo('entrada')">
+            <span class="ticon">📥</span>Entrada
+          </button>
+          <button class="tipo-btn" id="mbtn-out" onclick="mSetTipo('salida')">
+            <span class="ticon">📤</span>Salida
+          </button>
+        </div>
+        <div class="field">
+          <label>Producto</label>
+          <select class="inp" onchange="mOnProducto(this.value)">
+            <option value="">Selecciona…</option>
+            <option value="48">Harina 1kg — stock: 48</option>
+            <option value="35">Azúcar 5kg — stock: 35</option>
+            <option value="2">Arroz 25kg — stock: 2 ⚠️</option>
+            <option value="1">Aceite 1L — stock: 1 ⚠️</option>
+          </select>
+        </div>
+        <div id="mstock-box" style="display:none">
+          <div class="stock-chip">
+            <div class="stock-chip-label">Stock disponible</div>
+            <div class="stock-chip-num" id="mstock-num">—</div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Cantidad</label>
+          <input class="inp" type="number" id="mcant" min="1" placeholder="0" oninput="mValidar()"/>
+        </div>
+        <div class="err-chip" id="merr">⛔ Stock insuficiente. No se puede registrar la salida.</div>
+        <div class="field">
+          <label>Descripción (opcional)</label>
+          <textarea class="inp" rows="2" placeholder="Motivo del movimiento…" style="resize:none"></textarea>
+        </div>
+        <div class="auto-chip">
+          <div class="auto-item"><span class="auto-label">Fecha</span><span class="auto-value" id="mfecha">27/08/2026</span></div>
+          <div class="auto-item"><span class="auto-label">Usuario</span><span class="auto-value">J. Ramírez 🔒</span></div>
+        </div>
+        <button class="btn-submit-mov entrada" id="mbtn-submit" onclick="mRegistrar()">📥 Registrar entrada</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+let mTipo='entrada', mStock=null;
+
+function showMov(){ }
+function goBack(){ }
+
+function mSetTipo(t){
+  mTipo=t;
+  document.getElementById('mbtn-in').className='tipo-btn'+(t==='entrada'?' entrada':'');
+  document.getElementById('mbtn-out').className='tipo-btn'+(t==='salida'?' salida':'');
+  const s=document.getElementById('mbtn-submit');
+  s.className='btn-submit-mov '+t;
+  s.textContent=(t==='entrada'?'📥 Registrar entrada':'📤 Registrar salida');
+  mValidar();
+}
+
+function mOnProducto(v){
+  if(!v){document.getElementById('mstock-box').style.display='none';mStock=null;return;}
+  mStock=parseInt(v);
+  document.getElementById('mstock-num').textContent=mStock;
+  document.getElementById('mstock-box').style.display='block';
+  mValidar();
+}
+
+function mValidar(){
+  const q=parseInt(document.getElementById('mcant').value)||0;
+  const show=mTipo==='salida'&&mStock!==null&&q>mStock;
+  document.getElementById('merr').classList.toggle('show',show);
+  document.getElementById('mcant').style.borderColor=show?'var(--red)':'';
+}
+
+function mRegistrar(){
+  const q=parseInt(document.getElementById('mcant').value)||0;
+  if(!q){alert('Ingresa una cantidad.');return;}
+  if(mTipo==='salida'&&mStock!==null&&q>mStock)return;
+  alert('✅ Movimiento registrado correctamente.');
+}
+</script>

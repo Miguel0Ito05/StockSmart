@@ -1,0 +1,446 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASSETTRACK — Movimientos</title>
+
+  <link rel="stylesheet" href="movimientos.css">
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" aria-label="Menú principal">
+
+    <div class="sb-brand">
+      <div class="sb-icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <rect x="1" y="4" width="14" height="10" rx="2"
+                stroke="white" stroke-width="1.3" fill="none"/>
+          <path d="M4 7.5h8M4 10.5h5"
+                stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M4.5 4V3.5a3.5 3.5 0 017 0V4"
+                stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <span class="sb-name">ASSETTRACK</span>
+    </div>
+
+    <span class="sb-section">Principal</span>
+
+    <a href="dashboard.html" class="sb-link">
+      <span class="sb-ico">📊</span>
+      Dashboard
+    </a>
+
+    <span class="sb-section">Inventario</span>
+
+    <a href="productos.html" class="sb-link">
+      <span class="sb-ico">📦</span>
+      Productos
+      <span class="sb-badge">3</span>
+    </a>
+
+    <a href="#" class="sb-link">
+      <span class="sb-ico">🏷️</span>
+      Categorías
+    </a>
+
+    <a href="movimientos.html" class="sb-link active" aria-current="page">
+      <span class="sb-ico">🔄</span>
+      Movimientos
+    </a>
+
+    <span class="sb-section">Reportes</span>
+
+    <a href="reportes.html" class="sb-link">
+      <span class="sb-ico">📈</span>
+      Reportes
+    </a>
+
+    <span class="sb-section">Administración</span>
+
+    <a href="usuarios.html" class="sb-link">
+      <span class="sb-ico">👥</span>
+      Usuarios
+    </a>
+
+    <a href="#" class="sb-link">
+      <span class="sb-ico">⚙️</span>
+      Configuración
+    </a>
+
+    <div class="sb-bottom">
+      <div class="sb-divider"></div>
+
+      <div class="user-row">
+        <div class="user-av">JR</div>
+
+        <div>
+          <div class="user-name">Juan Ramírez</div>
+          <div class="user-role">Administrador</div>
+        </div>
+      </div>
+    </div>
+
+  </nav>
+
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div>
+        <div class="topbar-title">
+          Movimientos de inventario
+        </div>
+
+        <div class="topbar-sub">
+          Registra entradas y salidas de mercancía
+        </div>
+      </div>
+    </div>
+
+
+    <!-- CONTENIDO -->
+    <div class="content">
+
+      <!-- FORMULARIO -->
+      <div class="card">
+
+        <div class="card-title">
+          Registrar movimiento
+        </div>
+
+
+        <!-- TIPO DE MOVIMIENTO -->
+        <div class="tipo-row"
+             role="group"
+             aria-label="Tipo de movimiento">
+
+          <button
+            class="tipo-btn is-entrada"
+            id="btn-entrada"
+            onclick="setTipo('entrada')"
+            aria-pressed="true">
+
+            <span class="tipo-ico">📥</span>
+            Entrada
+
+          </button>
+
+
+          <button
+            class="tipo-btn"
+            id="btn-salida"
+            onclick="setTipo('salida')"
+            aria-pressed="false">
+
+            <span class="tipo-ico">📤</span>
+            Salida
+
+          </button>
+
+        </div>
+
+
+        <!-- PRODUCTO -->
+        <div class="field">
+
+          <label for="producto">
+            Producto
+          </label>
+
+          <select
+            class="inp"
+            id="producto"
+            onchange="onProducto(this.value)"
+            aria-required="true">
+
+            <option value="">
+              Selecciona un producto…
+            </option>
+
+            <option value="48|Harina 1kg|20">
+              Harina 1kg — stock: 48
+            </option>
+
+            <option value="35|Azúcar 5kg|15">
+              Azúcar 5kg — stock: 35
+            </option>
+
+            <option value="12|Escoba plástica|5">
+              Escoba plástica — stock: 12
+            </option>
+
+            <option value="2|Arroz 25kg|10">
+              Arroz 25kg — stock: 2 ⚠️
+            </option>
+
+            <option value="1|Aceite 1L|5">
+              Aceite 1L — stock: 1 ⚠️
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- STOCK DISPONIBLE -->
+        <div id="stock-box" class="stock-box-hidden">
+
+          <div class="stock-info">
+
+            <div>
+              <div class="stock-label">
+                Stock disponible
+              </div>
+
+              <div class="stock-description">
+                Unidades en bodega
+              </div>
+            </div>
+
+            <div class="stock-num" id="stock-num">
+              —
+            </div>
+
+          </div>
+
+
+          <div class="prog-bg">
+            <div
+              class="prog-fill"
+              id="prog-fill">
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- CANTIDAD -->
+        <div class="field">
+
+          <label for="cantidad">
+            Cantidad
+          </label>
+
+          <input
+            class="inp"
+            type="number"
+            id="cantidad"
+            min="1"
+            placeholder="0"
+            oninput="validarCantidad()"
+            aria-required="true"
+            aria-describedby="err-msg">
+
+        </div>
+
+
+        <!-- ERROR -->
+        <div
+          class="error-box"
+          id="err-box"
+          role="alert">
+
+          ⛔
+
+          <span id="err-msg">
+            <strong>Stock insuficiente.</strong>
+            La cantidad solicitada supera las existencias disponibles.
+            El movimiento no será registrado.
+          </span>
+
+        </div>
+
+
+        <!-- DESCRIPCIÓN -->
+        <div class="field">
+
+          <label for="descripcion">
+            Descripción
+            <span class="optional">
+              (opcional)
+            </span>
+          </label>
+
+          <textarea
+            class="inp textarea"
+            id="descripcion"
+            rows="2"
+            placeholder="Motivo del movimiento, proveedor, cliente…">
+          </textarea>
+
+        </div>
+
+
+        <!-- INFORMACIÓN AUTOMÁTICA -->
+        <div class="auto-row">
+
+          <div class="auto-field">
+
+            <span class="auto-label">
+              Fecha y hora
+            </span>
+
+            <span class="auto-value">
+              🕐
+              <span id="fecha-auto"></span>
+              🔒
+            </span>
+
+          </div>
+
+
+          <div class="auto-field">
+
+            <span class="auto-label">
+              Usuario responsable
+            </span>
+
+            <span class="auto-value">
+              👤 J. Ramírez 🔒
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- BOTÓN REGISTRAR -->
+        <button
+          class="btn-submit entrada"
+          id="btn-submit"
+          onclick="registrar()">
+
+          📥 Registrar entrada
+
+        </button>
+
+      </div>
+
+
+      <!-- HISTORIAL -->
+      <div class="card">
+
+        <div class="history-header">
+
+          <div class="card-title history-title">
+            Historial de movimientos
+          </div>
+
+          <button class="btn-sm">
+            Ver todo →
+          </button>
+
+        </div>
+
+
+        <!-- FILTROS -->
+        <div class="hist-filters">
+
+          <button
+            class="filter-btn active"
+            onclick="filtrar('todos', this)">
+            Todos
+          </button>
+
+          <button
+            class="filter-btn"
+            onclick="filtrar('entrada', this)">
+            Entradas
+          </button>
+
+          <button
+            class="filter-btn"
+            onclick="filtrar('salida', this)">
+            Salidas
+          </button>
+
+        </div>
+
+
+        <!-- TABLA -->
+        <table>
+
+          <thead>
+
+            <tr>
+              <th>Producto</th>
+              <th>Tipo</th>
+              <th>Cant.</th>
+              <th>Usuario</th>
+              <th>Fecha</th>
+            </tr>
+
+          </thead>
+
+          <tbody id="hist-body"></tbody>
+
+        </table>
+
+
+        <div class="divider"></div>
+
+
+        <!-- RESUMEN -->
+        <div class="resumen-grid">
+
+          <div class="res-card res-entrada">
+
+            <div class="res-label">
+              Entradas hoy
+            </div>
+
+            <div class="res-number">
+              3
+            </div>
+
+          </div>
+
+
+          <div class="res-card res-salida">
+
+            <div class="res-label">
+              Salidas hoy
+            </div>
+
+            <div class="res-number">
+              2
+            </div>
+
+          </div>
+
+
+          <div class="res-card res-total">
+
+            <div class="res-label">
+              Total mes
+            </div>
+
+            <div class="res-number">
+              87
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <!-- JAVASCRIPT -->
+  <script src="movimientos.js"></script>
+
+</body>
+</html>
+```

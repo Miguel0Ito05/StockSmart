@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ASSETTRACK — Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ══════════ SIDEBAR ══════════ -->
+  <nav class="sidebar" aria-label="Menú principal">
+    <div class="sb-brand">
+      <div class="sb-icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <rect x="1" y="4" width="14" height="10" rx="2" stroke="white" stroke-width="1.3" fill="none"/>
+          <path d="M4 7.5h8M4 10.5h5" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M4.5 4V3.5a3.5 3.5 0 017 0V4" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="sb-name">ASSETTRACK</span>
+    </div>
+
+    <span class="sb-section">Principal</span>
+    <a href="dashboard.html" class="sb-link active" aria-current="page"><span class="sb-ico">📊</span> Dashboard</a>
+
+    <span class="sb-section">Inventario</span>
+    <a href="productos.html" class="sb-link"><span class="sb-ico">📦</span> Productos <span class="sb-badge">3</span></a>
+    <a href="#" class="sb-link"><span class="sb-ico">🏷️</span> Categorías</a>
+    <a href="movimientos.html" class="sb-link"><span class="sb-ico">🔄</span> Movimientos</a>
+
+    <span class="sb-section">Reportes</span>
+    <a href="reportes.html" class="sb-link"><span class="sb-ico">📈</span> Reportes</a>
+
+    <span class="sb-section">Administración</span>
+    <a href="usuarios.html" class="sb-link"><span class="sb-ico">👥</span> Usuarios</a>
+    <a href="#" class="sb-link"><span class="sb-ico">⚙️</span> Configuración</a>
+
+    <div class="sb-bottom">
+      <div class="sb-divider"></div>
+      <div class="user-row">
+        <div class="user-av">JR</div>
+        <div>
+          <div class="user-name">Juan Ramírez</div>
+          <div class="user-role">Administrador</div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════ MAIN ══════════ -->
+  <main class="main">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div>
+        <div class="topbar-title">Dashboard</div>
+        <div class="topbar-sub">Martes, 27 de agosto de 2026</div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn-sm" onclick="location.reload()">↻ Actualizar</button>
+        <button class="notif-btn" aria-label="Notificaciones">
+          🔔
+          <div class="notif-dot"></div>
+        </button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- KPIs -->
+      <section aria-label="Indicadores clave">
+        <div class="kpi-grid">
+          <div class="kpi kpi-b">
+            <div class="kpi-top"><span class="kpi-icon">📦</span><span class="kpi-trend trend-up">↑ 4%</span></div>
+            <div class="kpi-label">Productos activos</div>
+            <div class="kpi-value">142</div>
+            <div class="kpi-sub">en 8 categorías</div>
+          </div>
+          <div class="kpi kpi-r">
+            <div class="kpi-top"><span class="kpi-icon">⚠️</span><span class="kpi-trend trend-dn">↑ 2</span></div>
+            <div class="kpi-label">En alerta de stock</div>
+            <div class="kpi-value">3</div>
+            <div class="kpi-sub">requieren reposición</div>
+          </div>
+          <div class="kpi kpi-g">
+            <div class="kpi-top"><span class="kpi-icon">🔄</span><span class="kpi-trend trend-up">↑ 12%</span></div>
+            <div class="kpi-label">Movimientos del mes</div>
+            <div class="kpi-value">87</div>
+            <div class="kpi-sub">43 entradas · 44 salidas</div>
+          </div>
+          <div class="kpi kpi-a">
+            <div class="kpi-top"><span class="kpi-icon">💰</span><span class="kpi-trend trend-up">↑ 7%</span></div>
+            <div class="kpi-label">Valor del inventario</div>
+            <div class="kpi-value">$18.4M</div>
+            <div class="kpi-sub">COP estimado</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gráfica + Alertas -->
+      <div class="two-col">
+        <div class="card">
+          <div class="card-hdr">
+            <span class="card-title">Movimientos — últimos 7 días</span>
+            <div class="legend-row">
+              <span class="leg"><span class="leg-sq" style="background:var(--green)"></span>Entradas</span>
+              <span class="leg"><span class="leg-sq" style="background:var(--blue);opacity:.7"></span>Salidas</span>
+            </div>
+          </div>
+          <div class="chart-area" id="chart" aria-label="Gráfica de movimientos últimos 7 días"></div>
+          <div class="chart-days" id="chart-days" aria-hidden="true"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr">
+            <span class="card-title">⚠️ Alertas de stock</span>
+            <button class="btn-sm" onclick="location.href='productos.html'">Ver todos →</button>
+          </div>
+          <table aria-label="Productos con stock crítico">
+            <thead>
+              <tr><th>Producto</th><th>Stock</th><th>Mínimo</th><th>Nivel</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight:500">Arroz 25kg</td>
+                <td style="color:var(--red);font-weight:700">2</td>
+                <td style="color:var(--text3)">10</td>
+                <td><div class="prog-bg"><div class="prog-fill" style="width:20%;background:var(--red)"></div></div></td>
+              </tr>
+              <tr>
+                <td style="font-weight:500">Aceite 1L</td>
+                <td style="color:var(--red);font-weight:700">1</td>
+                <td style="color:var(--text3)">5</td>
+                <td><div class="prog-bg"><div class="prog-fill" style="width:20%;background:var(--red)"></div></div></td>
+              </tr>
+              <tr>
+                <td style="font-weight:500">Detergente 1kg</td>
+                <td style="color:var(--red);font-weight:700">3</td>
+                <td style="color:var(--text3)">8</td>
+                <td><div class="prog-bg"><div class="prog-fill" style="width:37%;background:var(--amber)"></div></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Últimos movimientos -->
+      <section aria-label="Últimos movimientos">
+        <div class="card">
+          <div class="card-hdr">
+            <span class="card-title">Últimos movimientos</span>
+            <button class="btn-sm" onclick="location.href='movimientos.html'">Ver historial completo →</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Producto</th><th>Tipo</th><th>Cantidad</th>
+                <th>Categoría</th><th>Usuario</th><th>Fecha y hora</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="font-weight:500">Harina 1kg</td><td><span class="pill pill-in">Entrada</span></td><td>50</td><td style="color:var(--text3)">Alimentos</td><td style="color:var(--text3)">J. Ramírez</td><td style="color:var(--text3)">Hoy 09:14</td></tr>
+              <tr><td style="font-weight:500">Azúcar 5kg</td><td><span class="pill pill-out">Salida</span></td><td>12</td><td style="color:var(--text3)">Alimentos</td><td style="color:var(--text3)">M. Torres</td><td style="color:var(--text3)">Hoy 08:52</td></tr>
+              <tr><td style="font-weight:500">Sal 1kg</td><td><span class="pill pill-in">Entrada</span></td><td>30</td><td style="color:var(--text3)">Alimentos</td><td style="color:var(--text3)">J. Ramírez</td><td style="color:var(--text3)">Ayer 16:40</td></tr>
+              <tr><td style="font-weight:500">Aceite 1L</td><td><span class="pill pill-out">Salida</span></td><td>4</td><td style="color:var(--text3)">Alimentos</td><td style="color:var(--text3)">M. Torres</td><td style="color:var(--text3)">Ayer 14:20</td></tr>
+              <tr><td style="font-weight:500">Detergente 1kg</td><td><span class="pill pill-in">Entrada</span></td><td>20</td><td style="color:var(--text3)">Limpieza</td><td style="color:var(--text3)">C. Gómez</td><td style="color:var(--text3)">Ayer 11:05</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div><!-- /content -->
+  </main>
+
+  <script>
+    /* ── GRÁFICA DE BARRAS ── */
+    const ins  = [14,22,8,30,12,18,25];
+    const outs = [10,18,20,12,22,14,10];
+    const dias = ['Lun','Mar','Mié','Jue','Vie','Sáb','Hoy'];
+    const max  = Math.max(...ins, ...outs);
+    const wrap = document.getElementById('chart');
+    const drow = document.getElementById('chart-days');
+
+    ins.forEach((v, i) => {
+      const pair = document.createElement('div');
+      pair.className = 'bar-pair';
+      [v, outs[i]].forEach((val, j) => {
+        const b = document.createElement('div');
+        b.className = 'bar ' + (j === 0 ? 'bar-g' : 'bar-b');
+        b.style.height = Math.round(val / max * 100) + 'px';
+        b.style.flex   = '1';
+        b.title        = (j === 0 ? 'Entradas: ' : 'Salidas: ') + val;
+        pair.appendChild(b);
+      });
+      wrap.appendChild(pair);
+      const d = document.createElement('div');
+      d.className   = 'chart-day';
+      d.textContent = dias[i];
+      drow.appendChild(d);
+    });
+  </script>
+</body>
+</html>
